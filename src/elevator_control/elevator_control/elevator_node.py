@@ -162,6 +162,11 @@ class ElevatorNode(Node):
                     self.direction = 0
                     break
 
+            # Primero se espera el paso de 0,1 s y despues se mueve la cabina
+            time.sleep(step_time)
+
+            with self.lock:
+                remaining = float(target) - self.position
                 step = self.speed * step_time
                 if abs(remaining) <= step:
                     self.position = float(target)
@@ -179,7 +184,6 @@ class ElevatorNode(Node):
             goal_handle.publish_feedback(feedback_msg)
             if arrived:
                 break
-            time.sleep(step_time)
 
         with self.lock:
             self.position = float(target)
